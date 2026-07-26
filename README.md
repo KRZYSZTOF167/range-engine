@@ -20,3 +20,18 @@ OLA di‑OS is an operational forensics & incident range platform designed to:
 - `scripts/dev-start.sh` — start all core services locally
 - `deploy/k8s/` — Kubernetes manifests
 - `deploy/helm/` — Helm chart for cluster deployment
+apiVersion: ola.di-os/v1
+kind: IncidentRange
+metadata:
+  name: kafka-lag-inferno
+spec:
+  scenario: KafkaLagInferno
+  intensity: high
+  duration: 15m
+  channels:
+    - kafka
+  artifacts:
+    - logs
+    - timeline
+    - metrics
+  riskLevel: controlled
